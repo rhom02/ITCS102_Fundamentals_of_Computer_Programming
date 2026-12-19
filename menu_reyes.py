@@ -11,7 +11,7 @@ def clear_hint():
 
 
 def get_menu_choice(prompt: str, valid_options: list[str]) -> str:
-    "Prompt the user until a valid option is entered."
+    "Continue until a valid option is entered."
     while True:
         choice = input(prompt)
         if choice in valid_options:
@@ -24,17 +24,16 @@ def get_menu_choice(prompt: str, valid_options: list[str]) -> str:
 # ==========================================
 def print_basic_demo():
     print("\n--- Basic Print & Formatting ---")
-    print("Hello, Rhomelyn! Welcome to Python Fundamentals.")
-    name = "Alex"
+    name = "Rhom"
+    print("Hello,", name,"! Welcome to Python Fundamentals.")
     score = 95.5
     print("Using comma separation:", name, "scored", score)
-    print("Using f-string: {name} scored {score:.1f}%!")
     print("Line 1\nLine 2\t(Tabbed)")
 
 
 def print_sep_end_demo():
     print("\n--- Using 'sep' and 'end' Parameters ---")
-    print("2026", "12", "14", sep="-")
+    print("2026", "12", "20", sep="-")
     print("Loading", end="... ")
     print("Done!")
     print("Python", "is", "fun", sep=" | ", end=" !\n")
@@ -60,15 +59,15 @@ def submenu_print():
 # ==========================================
 def variables_types_demo():
     print("\n--- Variables ---")
-    student_name = "Maria"       # str
+    student_name = "Rhom"        # str
     age = 19                     # int
-    gpa = 1.25                   # float
+    gwa = 92.25                  # float
     is_enrolled = True           # bool
 
-    print("student_name = {student_name!r} | type: {type(student_name).__name__}")
-    print("age          = {age} | type: {type(age).__name__}")
-    print("gpa          = {gpa} | type: {type(gpa).__name__}")
-    print("is_enrolled  = {is_enrolled} | type: {type(is_enrolled).__name__}")
+    print(f"student_name = {student_name!r} | type: {type(student_name).__name__}")
+    print(f"age          = {age} | type: {type(age).__name__}")
+    print(f"gwa          = {gwa} | type: {type(gwa).__name__}")
+    print(f"is_enrolled  = {is_enrolled} | type: {type(is_enrolled).__name__}")
 
 
 def type_casting_demo():
@@ -77,10 +76,10 @@ def type_casting_demo():
     try:
         num = int(raw_input)
         as_float = float(num)
-        print("Converted to int: {num} + 10 = {num + 10}")
-        print("Converted to float: {as_float}")
+        print(f"Converted to int: {num} + 10 = {num + 10}")
+        print(f"Converted to float: {as_float}")
     except ValueError:
-        print("[Error] '{raw_input}' cannot be converted into an integer.")
+        print(f"[Error] '{raw_input}' cannot be converted into an integer.")
 
 
 def submenu_variables():
@@ -107,19 +106,19 @@ def arithmetic_operators_demo():
         a = float(input("Enter first number (a): "))
         b = float(input("Enter second number (b): "))
     except ValueError:
-        print("[Error] Please enter valid numeric values.")
+        print("Invalid numeric values.")
         return
 
-    print("{a} + {b} = {a + b}")
-    print("{a} - {b} = {a - b}")
-    print("{a} * {b} = {a * b}")
+    print(a, "+", b, "=", a + b)
+    print(a, "-", b, "=", a - b)
+    print(a, "*", b, "=", a * b)
     if b != 0:
-        print("{a} / {b} = {a / b}")
-        print("{a} // {b} = {a // b} (Floor division)")
-        print("{a} % {b} = {a % b} (Remainder / Modulo)")
+        print(a, "/", b, "=", a / b)
+        print(a, "//", b, "=", a // b, "(Floor division)")
+        print(a, "%", b, "=", a % b, "(Remainder / Modulo)")
     else:
         print("Division, floor division, and modulo skipped (cannot divide by zero).")
-    print("{a} ** {b} = {a ** b} (Exponentiation)")
+    print(a, "**", b, "=", a ** b, "(Exponentiation)")
 
 
 def comparison_logical_demo():
@@ -127,17 +126,16 @@ def comparison_logical_demo():
     try:
         x = int(input("Enter an integer score (0-100): "))
     except ValueError:
-        print("[Error] Invalid integer input.")
+        print("Invalid integer input.")
         return
 
     passing = x >= 75
     honors = (x >= 90) and (x <= 100)
     out_of_range = (x < 0) or (x > 100)
 
-    print("x >= 75 (Passing): {passing}")
-    print("90 <= x <= 100 (Honors): {honors}")
-    print("Out of 0-100 range: {out_of_range}")
-    print("not passing: {not passing}")
+    print("x >= 75 (Passing):", passing)
+    print("90 <= x <= 100 (Honors):", honors)
+    print("Out of 0-100 range:", out_of_range)
 
 
 def submenu_operators():
@@ -163,7 +161,7 @@ def grade_evaluator():
     try:
         grade = float(input("Enter numerical grade (0 - 100): "))
     except ValueError:
-        print("[Error] Please enter a valid number.")
+        print("Invalid number.")
         return
 
     if grade < 0 or grade > 100:
@@ -183,7 +181,7 @@ def even_odd_checker():
     try:
         n = int(input("Enter an integer: "))
     except ValueError:
-        print("[Error] Please enter a valid integer.")
+        print("Invalid integer.")
         return
 
     status = "Even" if n % 2 == 0 else "Odd"
@@ -214,15 +212,15 @@ def multiplication_table_for():
         base = int(input("Enter a number for its multiplication table: "))
         limit = int(input("Multiply up to what number? (e.g., 10): "))
     except ValueError:
-        print("[Error] Please enter valid integers.")
+        print("Invalid integers.")
         return
 
     if limit < 1:
-        print("[Error] Limit should be at least 1.")
+        print("Limit should be at least 1.")
         return
 
     for i in range(1, limit + 1):
-        print("{base} x {i} = {base * i}")
+        print(base, "x", i, "=", base * i)
 
 
 def countdown_while():
@@ -230,11 +228,11 @@ def countdown_while():
     try:
         start = int(input("Enter starting countdown number (1-20): "))
     except ValueError:
-        print("[Error] Please enter a valid integer.")
+        print("Invalid integer.")
         return
 
     if start < 1 or start > 20:
-        print("[Error] Choose a number between 1 and 20.")
+        print("Invalid. Choose a number between 1 and 20.")
         return
 
     while start > 0:
@@ -263,14 +261,14 @@ def submenu_loops():
 # ==========================================
 def list_manager_demo():
     print("\n--- Interactive List Operations ---")
-    items = ["print", "variables", "loops"]
+    items = ["apple", "banana", "grapes"]
     while True:
-        print("\nCurrent List: {items}")
+        print("\nCurrent List:", items)
         print("a. Append an item")
-        print("r. Remove an item by value")
-        print("s. Sort list alphabetically")
+        print("b. Remove an item by value")
+        print("c. Sort list alphabetically")
         print("d. Done")
-        action = input("Choose action (a/r/s/d): ").strip().lower()
+        action = input("Choose action (a/b/c/d): ").strip().lower()
 
         if action == "a":
             new_item = input("Enter item to add: ").strip()
@@ -278,29 +276,29 @@ def list_manager_demo():
                 items.append(new_item)
                 print(f"Added '{new_item}'.")
             else:
-                print("[Error] Item cannot be empty.")
-        elif action == "r":
+                print("Item cannot be empty.")
+        elif action == "b":
             rem_item = input("Enter exact item to remove: ").strip()
             if rem_item in items:
                 items.remove(rem_item)
-                print("Removed '{rem_item}'.")
+                print("Removed", rem_item,".")
             else:
-                print("[Error] '{rem_item}' not found in list.")
-        elif action == "s":
+                print(rem_item, "not found in list.")
+        elif action == "c":
             items.sort()
             print("List sorted.")
         elif action == "d":
             break
         else:
-            print("[Error] Invalid choice. Use a, r, s, or d.")
+            print("[Error] Invalid choice. Use a, b, c, or d.")
 
 
 def list_stats_demo():
     print("\n--- List Indexing, Slicing & Statistics ---")
     nums = [12, 45, 7, 23, 89, 34]
-    print("Numbers list: {nums}")
-    print("First item [0]: {nums[0]} | Last item [-1]: {nums[-1]}")
-    print("Slice [1:4]: {nums[1:4]}")
+    print("Numbers list:", nums)
+    print("First item [0]:", nums[0], "| Last item [-1]:", nums[-1])
+    print("Slice [1:4]:", nums[1:4])
     print("Count: {len(nums)} | Min: {min(nums)} | Max: {max(nums)} | Sum: {sum(nums)}")
 
 
