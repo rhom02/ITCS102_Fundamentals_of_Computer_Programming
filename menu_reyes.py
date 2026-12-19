@@ -1,17 +1,34 @@
 #FINAL PROJECT: PYTHON FUNDAMENTALS - INTERACTIVE MENU PROGRAM
 
-name = input("Enter your name ---> ")
-print(f"Hello {name}! Welcome to the Menu Program!")
+print("Welcome to Interactive Menu Program!")
 
-start = input("\nDo you want to start the Menu Program? Yes or No? --> ")
+while True:
+    name = input("Enter your name ---> ")
+    if name:
+        break
+    print("Name cannot be empty. Please try again.")
+
+print(f"Hello {name}! Nice to meet you.")
+
+start_menu = False
+while not start_menu:
+    answer = input("\nWould you like to start the menu program? (yes/no): ")
+    if answer in ("yes"):
+        start_menu = True
+    elif answer in ("no"):
+        print("Okay, let's check again...")
+    else:
+        print("Please enter 'yes' or 'no'.")
+
+# Menu loop
 
 def clear_hint():
-    "A little pause so the user can read program output."
+    # A little pause so the user can read program output.
     input("\nPress Enter to continue ---> ")
 
 
 def get_menu_choice(prompt: str, valid_options: list[str]) -> str:
-    "Continue until a valid option is entered."
+    # Continue until a valid option is entered.
     while True:
         choice = input(prompt)
         if choice in valid_options:
@@ -72,7 +89,7 @@ def variables_types_demo():
 
 def type_casting_demo():
     print("\n--- Type Casting Example ---")
-    raw_input = input("Enter a whole number as text (e.g., 25): ").strip()
+    raw_input = input("Enter a whole number as text (e.g., 25): ")
     try:
         num = int(raw_input)
         as_float = float(num)
@@ -124,7 +141,7 @@ def arithmetic_operators_demo():
 def comparison_logical_demo():
     print("\n--- Comparison & Logical Operators ---")
     try:
-        x = int(input("Enter an integer score (0-100): "))
+        x = int(input("Enter an integer grade (0-100): "))
     except ValueError:
         print("Invalid integer input.")
         return
@@ -290,7 +307,7 @@ def list_manager_demo():
         elif action == "d":
             break
         else:
-            print("[Error] Invalid choice. Use a, b, c, or d.")
+            print("Invalid choice. Use a, b, c, or d.")
 
 
 def list_stats_demo():
@@ -321,14 +338,13 @@ def submenu_lists():
 # TOPIC 7: FUNCTIONS
 # ==========================================
 def calculate_area(length: float, width: float) -> float:
-    """Return the area of a rectangle."""
+    # Return the area of a rectangle.
     return length * width
 
 
 def greet_me(name: str, greeting: str = "Hello") -> str:
-    """Return a formatted greeting using a default parameter."""
-    return greeting , name
-
+    # Return a formatted greeting using a default parameter.
+    return  greeting, name
 
 def functions_demo():
     print("\n--- Defining & Calling Functions ---")
