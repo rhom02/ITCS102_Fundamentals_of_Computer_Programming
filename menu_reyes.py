@@ -344,7 +344,7 @@ def calculate_area(length: float, width: float) -> float:
 
 def greet_me(name: str, greeting: str = "Hello") -> str:
     # Return a formatted greeting using a default parameter.
-    return  greeting, name
+    return f"{greeting}", "{name}"
 
 def functions_demo():
     print("\n--- Defining & Calling Functions ---")
